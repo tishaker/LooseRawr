@@ -1,0 +1,33 @@
+import os
+from ini_toolF import get_config
+from PySide6 import QtWidgets, QtCore
+
+
+
+class MainWindow(QtWidgets.QWidget):
+    def __init__(self):
+        super().__init__()
+        
+        self.setWindowTitle("BorAr")
+        
+        
+    
+
+class setup(QtWidgets.QWidget):
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("setup")
+        
+        
+
+if __name__ == "__main__":
+    app = QtWidgets.QApplication([])
+    
+    if os.path.exists("config.ini"):
+        window = MainWindow()
+    else:
+        window = setup()
+        
+    window.show()
+    app.exec()
